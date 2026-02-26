@@ -5,6 +5,7 @@ import { createPinoLogger } from "@voltagent/logger";
 import { honoServer } from "@voltagent/server-hono";
 import { expenseApprovalWorkflow } from "./workflows";
 import { weatherTool } from "./tools";
+import { graphicAbstractAgent } from "./agents/graphic-abstract-agent";
 
 // Create a logger instance
 const logger = createPinoLogger({
@@ -38,6 +39,7 @@ const agent = new Agent({
 new VoltAgent({
   agents: {
     agent,
+    graphicAbstractAgent,
   },
   workflows: {
     expenseApprovalWorkflow,
